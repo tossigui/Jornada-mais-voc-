@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+import { Card, CardContent } from "@/components/ui/card";
+import { Clock, Heart, Smartphone, Shield, Star, Zap } from "lucide-react";
+
+const BenefitsSection = () => {
+  const benefits = [
+    {
+      icon: Clock,
+      title: "Resultados Rápidos",
+      description: "Veja mudanças reais em apenas 5-7 dias. Sem esperas intermináveis, transformação imediata.",
+      color: "text-primary"
+    },
+    {
+      icon: Smartphone,
+      title: "100% Digital",
+      description: "Acesso instantâneo via e-mail. Compatível com celular e desktop. Use quando e onde quiser.",
+      color: "text-secondary"
+    },
+    {
+      icon: Heart,
+      title: "Foco no Bem-Estar",
+      description: "Métodos que respeitam seu corpo e sua mente. Sem dietas malucas ou promessas impossíveis.",
+      color: "text-accent"
+    },
+    {
+      icon: Shield,
+      title: "Acesso Vitalício",
+      description: "Comprou uma vez? É seu para sempre. Repita os protocolos quantas vezes precisar.",
+      color: "text-wellness"
+    },
+    {
+      icon: Star,
+      title: "Preços Acessíveis",
+      description: "Transformação real por menos de R$ 50. Investimento que cabe no seu orçamento.",
+      color: "text-coral"
+    },
+    {
+      icon: Zap,
+      title: "Rotinas Simples",
+      description: "De 10 a 15 minutos por dia. Métodos práticos que se encaixam na sua vida corrida.",
+      color: "text-primary"
+    }
+  ];
+
+  return (
+    <section className="py-20 bg-gradient-soft">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            Por Que Nossas
+            <span className="bg-gradient-hero bg-clip-text text-transparent"> Clientes Amam</span>
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Produtos pensados para a realidade da mulher moderna: prática, eficácia e acessibilidade.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {benefits.map((benefit, index) => {
+            const Icon = benefit.icon;
+            return (
+              <Card key={index} className="group hover:shadow-soft transition-all duration-300 transform hover:scale-105">
+                <CardContent className="p-6 text-center">
+                  <div className="mb-4">
+                    <Icon className={`w-12 h-12 mx-auto ${benefit.color} group-hover:scale-110 transition-transform`} />
+                  </div>
+                  <h3 className="text-xl font-semibold mb-3">{benefit.title}</h3>
+                  <p className="text-muted-foreground">{benefit.description}</p>
+                </CardContent>
+              </Card>
+            );
+          })}
+        </div>
+        
+        <div className="text-center mt-16">
+          <div className="inline-flex items-center space-x-2 bg-background/80 backdrop-blur-sm px-6 py-3 rounded-full">
+            <Star className="w-5 h-5 text-yellow-500 fill-current" />
+            <span className="font-semibold">Mais de 1.000 mulheres já transformaram suas vidas</span>
+            <Star className="w-5 h-5 text-yellow-500 fill-current" />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default BenefitsSection;
+
+import { Heart, Mail, Instagram, Youtube } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const Footer = () => {
+  return (
+    <footer className="bg-foreground text-background py-16">
+      <div className="container mx-auto px-4">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+          <div className="md:col-span-2">
+            <h3 className="text-2xl font-bold mb-4 bg-gradient-hero bg-clip-text text-transparent">
+              Wellness Store
+            </h3>
+            <p className="text-background/80 mb-6 max-w-md">
+              Transformamos a vida de mulheres através de produtos digitais práticos, 
+              acessíveis e eficazes. Sua jornada de bem-estar começa aqui.
+            </p>
+            <div className="flex space-x-4">
+              <Button size="sm" variant="ghost" className="text-background hover:bg-background/10">
+                <Instagram className="w-4 h-4" />
+              </Button>
+              <Button size="sm" variant="ghost" className="text-background hover:bg-background/10">
+                <Youtube className="w-4 h-4" />
+              </Button>
+              <Button size="sm" variant="ghost" className="text-background hover:bg-background/10">
+                <Mail className="w-4 h-4" />
+              </Button>
+            </div>
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-4">Produtos</h4>
+            <ul className="space-y-2">
+              <li>
+                <a href="#desincha" className="text-background/80 hover:text-background transition-colors">
+                  Desincha Express
+                </a>
+              </li>
+              <li>
+                <a href="#skindetox" className="text-background/80 hover:text-background transition-colors">
+                  SkinDetox
+                </a>
+              </li>
+              <li>
+                <a href="#fitness" className="text-background/80 hover:text-background transition-colors">
+                  Corpo Mais Firme
+                </a>
+              </li>
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-4">Suporte</h4>
+            <ul className="space-y-2">
+              <li>
+                <a href="#" className="text-background/80 hover:text-background transition-colors">
+                  Perguntas Frequentes
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-background/80 hover:text-background transition-colors">
+                  Contato
+                </a>
+              </li>
+              <li>
+                <a href="#" className="text-background/80 hover:text-background transition-colors">
+                  Política de Privacidade
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <div className="border-t border-background/20 mt-12 pt-8 text-center">
+          <p className="text-background/60 flex items-center justify-center">
+            Feito com <Heart className="w-4 h-4 mx-2 text-red-400" /> para mulheres que querem se transformar
+          </p>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;
+
+import { Button } from "@/components/ui/button";
+
+const Header = () => {
+  const scrollToSection = (id: string) => {
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <header className="fixed top-0 w-full bg-background/95 backdrop-blur-sm border-b border-border z-50">
+      <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+        <div className="flex items-center space-x-2">
+          <h1 className="text-2xl font-bold bg-gradient-hero bg-clip-text text-transparent">
+            Wellness Store
+          </h1>
+        </div>
+        
+        <nav className="hidden md:flex items-center space-x-6">
+          <button
+            onClick={() => scrollToSection('desincha')}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            Desincha Express
+          </button>
+          <button
+            onClick={() => scrollToSection('skindetox')}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            SkinDetox
+          </button>
+          <button
+            onClick={() => scrollToSection('fitness')}
+            className="text-foreground hover:text-primary transition-colors"
+          >
+            Corpo Firme
+          </button>
+        </nav>
+
+        <Button
+          variant="cta"
+          size="sm"
+          onClick={() => scrollToSection('produtos')}
+        >
+          Ver Produtos
+        </Button>
+      </div>
+    </header>
+  );
+};
+
+export default Header;
+
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Star, Heart, Sparkles } from "lucide-react";
+
+const HeroSection = () => {
+  const scrollToProducts = () => {
+    document.getElementById('produtos')?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <section className="min-h-screen flex items-center justify-center bg-gradient-soft pt-20">
+      <div className="container mx-auto px-4 py-16">
+        <div className="text-center max-w-4xl mx-auto">
+          <Badge className="mb-6 bg-gradient-hero text-primary-foreground">
+            <Star className="w-4 h-4 mr-2" />
+            Transformação Completa
+          </Badge>
+          
+          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+            Transforme Seu
+            <span className="bg-gradient-hero bg-clip-text text-transparent block">
+              Bem-Estar
+            </span>
+            em 5-7 Dias
+          </h1>
+          
+          <p className="text-xl text-muted-foreground mb-8 max-w-2xl mx-auto">
+            Descubra nossa coleção de produtos digitais para desinchar, cuidar da pele e firmar o corpo. 
+            Resultados reais, métodos simples, transformação garantida.
+          </p>
+          
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
+            <Button
+              variant="cta"
+              size="lg"
+              onClick={scrollToProducts}
+              className="w-full sm:w-auto"
+            >
+              <Heart className="w-5 h-5 mr-2" />
+              Começar Agora
+            </Button>
+            
+            <div className="flex items-center space-x-2 text-sm text-muted-foreground">
+              <Sparkles className="w-4 h-4" />
+              <span>Resultados em dias, não meses</span>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+              <div className="text-3xl font-bold text-primary mb-2">5-7</div>
+              <div className="text-muted-foreground">Dias para resultados</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-secondary mb-2">100%</div>
+              <div className="text-muted-foreground">Digital e acessível</div>
+            </div>
+            <div>
+              <div className="text-3xl font-bold text-accent mb-2">3</div>
+              <div className="text-muted-foreground">Produtos transformadores</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default HeroSection;
+
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardFooter, CardHeader } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { Check, Gift, Clock, Star } from "lucide-react";
+
+interface ProductCardProps {
+  id: string;
+  title: string;
+  subtitle: string;
+  image: string;
+  price: string;
+  originalPrice?: string;
+  features: string[];
+  bonus: string[];
+  gradient: "hero" | "wellness" | "coral";
+  duration: string;
+  target: string;
+}
+
+const ProductCard = ({
+  id,
+  title,
+  subtitle,
+  image,
+  price,
+  originalPrice,
+  features,
+  bonus,
+  gradient,
+  duration,
+  target
+}: ProductCardProps) => {
+  const gradientClasses = {
+    hero: "bg-gradient-hero",
+    wellness: "bg-gradient-wellness", 
+    coral: "bg-gradient-coral"
+  };
+
+  const buttonVariants = {
+    hero: "cta",
+    wellness: "wellness",
+    coral: "coral"
+  } as const;
+
+  return (
+    <Card className="group hover:shadow-glow transition-all duration-500 transform hover:scale-105 overflow-hidden">
+      <CardHeader className="p-0">
+        <div className="relative h-64 overflow-hidden">
+          <img
+            src={image}
+            alt={title}
+            className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+          />
+          <div className={`absolute inset-0 ${gradientClasses[gradient]} opacity-80`}></div>
+          <div className="absolute top-4 left-4">
+            <Badge className="bg-background/90 text-foreground">
+              <Clock className="w-3 h-3 mr-1" />
+              {duration}
+            </Badge>
+          </div>
+          <div className="absolute bottom-4 left-4 right-4">
+            <h3 className="text-2xl font-bold text-white mb-2">{title}</h3>
+            <p className="text-white/90 text-sm">{subtitle}</p>
+          </div>
+        </div>
+      </CardHeader>
+      
+      <CardContent className="p-6">
+        <div className="mb-6">
+          <p className="text-muted-foreground mb-4">{target}</p>
+          
+          <div className="flex items-center gap-4 mb-4">
+            <div className="flex items-baseline">
+              <span className="text-3xl font-bold text-foreground">{price}</span>
+              {originalPrice && (
+                <span className="text-lg text-muted-foreground line-through ml-2">
+                  {originalPrice}
+                </span>
+              )}
+            </div>
+            <Badge variant="secondary" className="flex items-center">
+              <Star className="w-3 h-3 mr-1" />
+              Oferta
+            </Badge>
+          </div>
+        </div>
+        
+        <div className="space-y-4">
+          <div>
+            <h4 className="font-semibold mb-2">O que você recebe:</h4>
+            <ul className="space-y-1">
+              {features.map((feature, index) => (
+                <li key={index} className="flex items-start text-sm">
+                  <Check className="w-4 h-4 text-secondary mr-2 mt-0.5 flex-shrink-0" />
+                  {feature}
+                </li>
+              ))}
+            </ul>
+          </div>
+          
+          <div>
+            <h4 className="font-semibold mb-2 flex items-center">
+              <Gift className="w-4 h-4 mr-2 text-accent" />
+              Bônus Exclusivos:
+            </h4>
+            <ul className="space-y-1">
+              {bonus.map((item, index) => (
+                <li key={index} className="flex items-start text-sm text-muted-foreground">
+                  <Check className="w-4 h-4 text-accent mr-2 mt-0.5 flex-shrink-0" />
+                  {item}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </CardContent>
+      
+      <CardFooter className="p-6 pt-0">
+        <Button
+          variant={buttonVariants[gradient]}
+          size="lg"
+          className="w-full"
+        >
+          Quero Começar Agora
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+};
+
+export default ProductCard;
+
+import ProductCard from "./ProductCard";
+import { Button } from "@/components/ui/button";
+import heroDesincha from "@/assets/hero-desincha.jpg";
+import heroSkindetox from "@/assets/hero-skindetox.jpg";
+import heroFitness from "@/assets/hero-fitness.jpg";
+
+const ProductsSection = () => {
+  const products = [
+    {
+      id: "desincha",
+      title: "Desincha Express",
+      subtitle: "Sua Rotina Antiinchaço em 5 Dias",
+      image: heroDesincha,
+      price: "R$ 27,00",
+      originalPrice: "R$ 47,00",
+      duration: "5 dias",
+      target: "Para mulheres entre 18-30 anos com inchaço abdominal, retenção de líquidos e falta de tempo para dietas complicadas.",
+      features: [
+        "Plano alimentar completo de 5 dias",
+        "Refeições organizadas (café, almoço, lanche, jantar)",
+        "Sugestões de substituição personalizadas",
+        "Checklist diário imprimível",
+        "Lista de mercado completa e acessível",
+        "Dicas rápidas de preparo"
+      ],
+      bonus: [
+        "Cardápio R$10/dia - refeições econômicas",
+        "Playlist Desincha - músicas energizantes",
+        "Receitas Detox - sucos, chás e águas saborizadas"
+      ],
+      gradient: "coral" as const
+    },
+    {
+      id: "skindetox",
+      title: "SkinDetox",
+      subtitle: "Sua Pele Mais Leve em 7 Dias",
+      image: heroSkindetox,
+      price: "R$ 37,00",
+      originalPrice: "R$ 57,00", 
+      duration: "7 dias",
+      target: "Para mulheres de 16-35 anos com pele oleosa, acneica ou com cravos que buscam soluções naturais e acessíveis.",
+      features: [
+        "E-book PDF interativo completo",
+        "Protocolo diário SkinDetox detalhado",
+        "Sugestões de ingredientes caseiros",
+        "Checklist imprimível de 7 dias",
+        "Explicação sobre causas da acne",
+        "Rotina prática de 10 minutos por dia"
+      ],
+      bonus: [
+        "Guia de Maquiagem Leve",
+        "Desafio #SemFiltro7Dias para stories",
+        "Receitas Naturais Extras (máscaras caseiras)",
+        "Técnicas de relaxamento facial"
+      ],
+      gradient: "wellness" as const
+    },
+    {
+      id: "fitness",
+      title: "Corpo Mais Firme",
+      subtitle: "Firmeza e Autoestima em 15 Min/Dia",
+      image: heroFitness,
+      price: "R$ 47,00",
+      originalPrice: "R$ 67,00",
+      duration: "7 dias",
+      target: "Para mulheres entre 18-40+ anos que se sentem com o corpo flácido e desejam melhorar glúteos, barriga e postura.",
+      features: [
+        "Plano de treino 15 min/dia por 7 dias",
+        "Treinos 100% em casa, sem equipamentos",
+        "Guia visual com exercícios ilustrados",
+        "Dicas de postura e respiração",
+        "Checklists diários de acompanhamento",
+        "Foco em autoestima e bem-estar"
+      ],
+      bonus: [
+        "Cremes naturais anti-flacidez + automassagem",
+        "Desafio #CorpoConfiante - evolução em 7 dias",
+        "Checklist imprimível/digital personalizado"
+      ],
+      gradient: "hero" as const
+    }
+  ];
+
+  return (
+    <section id="produtos" className="py-20 bg-background">
+      <div className="container mx-auto px-4">
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            Escolha Sua
+            <span className="bg-gradient-hero bg-clip-text text-transparent"> Transformação</span>
+          </h2>
+          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+            Produtos digitais criados especialmente para mulheres que querem resultados reais, 
+            rápidos e acessíveis sem sair de casa.
+          </p>
+        </div>
+        
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          {products.map((product) => (
+            <ProductCard key={product.id} {...product} />
+          ))}
+        </div>
+        
+        <div className="text-center mt-16">
+          <div className="bg-gradient-soft p-8 rounded-3xl max-w-2xl mx-auto">
+            <h3 className="text-2xl font-bold mb-4">🎁 Oferta Especial</h3>
+            <p className="text-muted-foreground mb-6">
+              Adquira os 3 produtos juntos e economize R$ 30! 
+              Transformação completa: corpo, pele e bem-estar.
+            </p>
+            <div className="flex items-center justify-center gap-4 mb-6">
+              <span className="text-2xl font-bold text-foreground">R$ 81,00</span>
+              <span className="text-lg text-muted-foreground line-through">R$ 111,00</span>
+            </div>
+            <Button variant="cta" size="lg">
+              Quero o Kit Completo
+            </Button>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ProductsSection;
+
+import * as React from "react"
+import { Slot } from "@radix-ui/react-slot"
+import { cva, type VariantProps } from "class-variance-authority"
+
+import { cn } from "@/lib/utils"
+
+const buttonVariants = cva(
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  {
+    variants: {
+      variant: {
+        default: "bg-primary text-primary-foreground hover:bg-primary/90",
+        destructive:
+          "bg-destructive text-destructive-foreground hover:bg-destructive/90",
+        outline:
+          "border border-input bg-background hover:bg-accent hover:text-accent-foreground",
+        secondary:
+          "bg-secondary text-secondary-foreground hover:bg-secondary/80",
+        ghost: "hover:bg-accent hover:text-accent-foreground",
+        link: "text-primary underline-offset-4 hover:underline",
+        cta: "bg-gradient-hero text-primary-foreground hover:shadow-glow transform hover:scale-105 font-bold text-lg py-6 px-8 rounded-2xl",
+        wellness: "bg-gradient-wellness text-wellness-foreground hover:shadow-soft transform hover:scale-105",
+        coral: "bg-gradient-coral text-coral-foreground hover:shadow-soft transform hover:scale-105",
+      },
+      size: {
+        default: "h-10 px-4 py-2",
+        sm: "h-9 rounded-md px-3",
+        lg: "h-11 rounded-md px-8",
+        icon: "h-10 w-10",
+      },
+    },
+    defaultVariants: {
+      variant: "default",
+      size: "default",
+    },
+  }
+)
+
+export interface ButtonProps
+  extends React.ButtonHTMLAttributes<HTMLButtonElement>,
+    VariantProps<typeof buttonVariants> {
+  asChild?: boolean
+}
+
+const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
+  ({ className, variant, size, asChild = false, ...props }, ref) => {
+    const Comp = asChild ? Slot : "button"
+    return (
+      <Comp
+        className={cn(buttonVariants({ variant, size, className }))}
+        ref={ref}
+        {...props}
+      />
+    )
+  }
+)
+Button.displayName = "Button"
+
+export { Button, buttonVariants }
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+    --primary: 330 81% 60%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+    --secondary: 142 71% 45%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 270 95% 75%;
+    --accent-foreground: 0 0% 100%;
+
+    --wellness: 160 84% 39%;
+    --wellness-foreground: 0 0% 100%;
+
+    --coral: 14 100% 70%;
+    --coral-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+    --ring: 330 81% 60%;
+
+    --gradient-hero: linear-gradient(135deg, hsl(330 81% 60%), hsl(270 95% 75%));
+    --gradient-wellness: linear-gradient(135deg, hsl(142 71% 45%), hsl(160 84% 39%));
+    --gradient-coral: linear-gradient(135deg, hsl(14 100% 70%), hsl(330 81% 60%));
+    --gradient-soft: linear-gradient(180deg, hsl(330 81% 60% / 0.05), hsl(270 95% 75% / 0.05));
+
+    --shadow-glow: 0 0 40px hsl(330 81% 60% / 0.2);
+    --shadow-soft: 0 10px 30px -10px hsl(330 81% 60% / 0.15);
+
+    --radius: 0.5rem;
+    --radius: 1rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+
+// Update this page (the content is just a fallback if you fail to update the page)
+import Header from "@/components/Header";
+import HeroSection from "@/components/HeroSection";
+import BenefitsSection from "@/components/BenefitsSection";
+import ProductsSection from "@/components/ProductsSection";
+import Footer from "@/components/Footer";
+
+const Index = () => {
+  return (
+    <div className="min-h-screen flex items-center justify-center bg-background">
+      <div className="text-center">
+        <h1 className="text-4xl font-bold mb-4">Welcome to Your Blank App</h1>
+        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+      </div>
+    <div className="min-h-screen">
+      <Header />
+      <HeroSection />
+      <BenefitsSection />
+      <ProductsSection />
+      <Footer />
+    </div>
+  );
+};
+
+export default Index;
+
+import type { Config } from "tailwindcss";
+
+export default {
+	darkMode: ["class"],
+	content: [
+		"./pages/**/*.{ts,tsx}",
+		"./components/**/*.{ts,tsx}",
+		"./app/**/*.{ts,tsx}",
+		"./src/**/*.{ts,tsx}",
+	],
+	prefix: "",
+	theme: {
+		container: {
+			center: true,
+			padding: '2rem',
+			screens: {
+				'2xl': '1400px'
+			}
+		},
+		extend: {
+			backgroundImage: {
+				'gradient-hero': 'var(--gradient-hero)',
+				'gradient-wellness': 'var(--gradient-wellness)',
+				'gradient-coral': 'var(--gradient-coral)',
+				'gradient-soft': 'var(--gradient-soft)',
+			},
+			boxShadow: {
+				'glow': 'var(--shadow-glow)',
+				'soft': 'var(--shadow-soft)',
+			},
+			colors: {
+				border: 'hsl(var(--border))',
+				input: 'hsl(var(--input))',
+				ring: 'hsl(var(--ring))',
+				background: 'hsl(var(--background))',
+				foreground: 'hsl(var(--foreground))',
+				primary: {
+					DEFAULT: 'hsl(var(--primary))',
+					foreground: 'hsl(var(--primary-foreground))'
+				},
+				secondary: {
+					DEFAULT: 'hsl(var(--secondary))',
+					foreground: 'hsl(var(--secondary-foreground))'
+				},
+				destructive: {
+					DEFAULT: 'hsl(var(--destructive))',
+					foreground: 'hsl(var(--destructive-foreground))'
+				},
+				muted: {
+					DEFAULT: 'hsl(var(--muted))',
+					foreground: 'hsl(var(--muted-foreground))'
+				},
+				accent: {
+					DEFAULT: 'hsl(var(--accent))',
+					foreground: 'hsl(var(--accent-foreground))'
+				},
+				wellness: {
+					DEFAULT: 'hsl(var(--wellness))',
+					foreground: 'hsl(var(--wellness-foreground))'
+				},
+				coral: {
+					DEFAULT: 'hsl(var(--coral))',
+					foreground: 'hsl(var(--coral-foreground))'
+				},
+				popover: {
+					DEFAULT: 'hsl(var(--popover))',
+					foreground: 'hsl(var(--popover-foreground))'
+				},
+				card: {
+					DEFAULT: 'hsl(var(--card))',
+					foreground: 'hsl(var(--card-foreground))'
+				},
+				sidebar: {
+					DEFAULT: 'hsl(var(--sidebar-background))',
+					foreground: 'hsl(var(--sidebar-foreground))',
+					primary: 'hsl(var(--sidebar-primary))',
+					'primary-foreground': 'hsl(var(--sidebar-primary-foreground))',
+					accent: 'hsl(var(--sidebar-accent))',
+					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
+					border: 'hsl(var(--sidebar-border))',
+					ring: 'hsl(var(--sidebar-ring))'
+				}
+			},
+			borderRadius: {
+				lg: 'var(--radius)',
+				md: 'calc(var(--radius) - 2px)',
+				sm: 'calc(var(--radius) - 4px)'
+			},
+			keyframes: {
+				'accordion-down': {
+					from: {
+						height: '0'
+					},
+					to: {
+						height: 'var(--radix-accordion-content-height)'
+					}
+				},
+				'accordion-up': {
+					from: {
+						height: 'var(--radix-accordion-content-height)'
+					},
+					to: {
+						height: '0'
+					}
+				}
+			},
+			animation: {
+				'accordion-down': 'accordion-down 0.2s ease-out',
+				'accordion-up': 'accordion-up 0.2s ease-out'
+			}
+		}
+	},
+	plugins: [require("tailwindcss-animate")],
+} satisfies Config;
+</html>
